@@ -1,0 +1,37 @@
+<div *ngIf="loading" class="text-center mt-8">
+  <p style="color: var(--text-secondary)">Loading...</p>
+</div>
+
+<div *ngIf="error" class="glass-card text-center mt-8">
+  <h3 style="color: var(--danger-color)">Error</h3>
+  <p>{{ error }}</p>
+  <a routerLink="/prompts" class="btn btn-secondary mt-4">Back to Library</a>
+</div>
+
+<div *ngIf="prompt && !loading">
+  <div class="mb-4">
+    <a routerLink="/prompts" style="color: var(--text-secondary); display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+      ← Back to Library
+    </a>
+  </div>
+  
+  <div class="glass-card">
+    <div class="flex justify-between items-center mb-6" style="flex-wrap: wrap; gap: 1rem;">
+      <h1 style="margin: 0;">{{ prompt.title }}</h1>
+      <div class="flex gap-2 items-center">
+        <span class="badge" [ngClass]="getComplexityBadgeClass(prompt.complexity)">
+          Complexity: {{ prompt.complexity }}/10
+        </span>
+        <div class="view-counter" title="Views recorded in Redis">
+           👁️ {{ prompt.view_count || 0 }} Views
+        </div>
+      </div>
+    </div>
+    
+    <div class="mb-6" style="font-size: 0.9rem; color: var(--text-secondary);">
+      Created: {{ prompt.created_at | date:'medium' }}
+    </div>
+
+    <div style="background: rgba(0,0,0,0.2); padding: 2rem; border-radius: 12px; border: 1px solid var(--border-color); white-space: pre-wrap; font-size: 1.1rem; line-height: 1.8;">{{ prompt.content }}</div>
+  </div>
+</div>
